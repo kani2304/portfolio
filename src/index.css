@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background-color: #F5F1E8;
+    color: #111111;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #111111;
+    color: #F5F1E8;
+  }
+}
+
+/* Custom Manga Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #EBE5D8;
+  border-left: 1px solid #D8D4CC;
+}
+::-webkit-scrollbar-thumb {
+  background: #111111;
+  border: 2px solid #EBE5D8;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B3261E;
+}
+
+/* Manga screentones & textures */
+.manga-halftone {
+  background-image: radial-gradient(circle, #111111 1.2px, transparent 1.2px);
+  background-size: 7px 7px;
+}
+
+.manga-halftone-light {
+  background-image: radial-gradient(circle, rgba(17, 17, 17, 0.15) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+.manga-halftone-vermilion {
+  background-image: radial-gradient(circle, rgba(179, 38, 30, 0.25) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+.manga-speedlines-horizontal {
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 4px,
+    rgba(17, 17, 17, 0.04) 4px,
+    rgba(17, 17, 17, 0.04) 5px
+  );
+}
+
+.manga-speedlines-diagonal {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 12px,
+    rgba(17, 17, 17, 0.03) 12px,
+    rgba(17, 17, 17, 0.03) 13px
+  );
+}
+
+.manga-paper-texture {
+  background-color: #F5F1E8;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Solid ink borders */
+.ink-border {
+  border: 2.5px solid #111111;
+}
+
+.ink-border-thick {
+  border: 3.5px solid #111111;
+}
+
+.ink-border-heavy {
+  border: 5px solid #111111;
+}
+
+/* Manga cut-corner clip paths */
+.manga-cut-tr {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+}
+
+.manga-cut-corners {
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+}
+
+/* Speech bubble arrows */
+.bubble-tail-bottom::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 32px;
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-top: 10px solid #111111;
+}
+
+.bubble-tail-bottom::before {
+  content: '';
+  position: absolute;
+  bottom: -6.5px;
+  left: 34px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 8px solid #FAF7F0;
+  z-index: 2;
+}
+
+/* Japanese ink stamp (Hanko) effect */
+.hanko-stamp {
+  border: 2.5px solid #B3261E;
+  color: #B3261E;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  transform: rotate(-3deg);
+  box-shadow: inset 0 0 4px rgba(179, 38, 30, 0.2);
+}
+
+/* Print registration marks */
+.manga-reg-mark {
+  position: relative;
+}
+.manga-reg-mark::before {
+  content: '+';
+  position: absolute;
+  font-family: monospace;
+  font-size: 12px;
+  color: rgba(17, 17, 17, 0.3);
+}
+
+/* Refined Manga Link Underline Animation */
+.manga-link {
+  position: relative;
+  display: inline-block;
+  text-decoration: none;
+}
+.manga-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: #B3261E;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.manga-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Polished Interactive Manga Button Micro-interactions */
+.manga-btn {
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, box-shadow;
+}
+.manga-btn:hover {
+  transform: translateY(-2px);
+}
+.manga-btn:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+/* High contrast mode / print style */
+@media (prefers-contrast: more) {
+  .ink-border {
+    border-width: 4px;
+  }
+}
+
+/* Custom Manga Cursor Desktop Native Cursor Replacement */
+@media (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
